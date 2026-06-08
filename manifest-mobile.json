@@ -1,0 +1,20 @@
+{
+  "name": "MelbourneWest Mobile",
+  "short_name": "MW Mobile",
+  "start_url": "./pomina-web.html?mode=iphone",
+  "display": "standalone",
+  "background_color": "#0f2747",
+  "theme_color": "#0f2747",
+  "icons": [
+    {
+      "src": "app-icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

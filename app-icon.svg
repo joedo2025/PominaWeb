@@ -1,0 +1,21 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="140" y1="120" x2="900" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#132B4D"/>
+      <stop offset="1" stop-color="#081729"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="220" y1="180" x2="790" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3E4B1"/>
+      <stop offset="0.5" stop-color="#D6B866"/>
+      <stop offset="1" stop-color="#A88634"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="320" stroke="url(#gold)" stroke-width="28"/>
+  <circle cx="512" cy="512" r="268" stroke="#E9D8A1" stroke-opacity="0.55" stroke-width="6"/>
+  <path d="M307 704V335H369L472 529L573 335H636V704H566V467L481 615H460L376 468V704H307Z" fill="url(#gold)"/>
+  <path d="M612 704V335H684V644H838V704H612Z" fill="url(#gold)"/>
+  <path d="M624 340L717 248H786L684 387L624 340Z" fill="#F6E8BE"/>
+  <text x="512" y="832" text-anchor="middle" fill="#F3E4B1" font-size="56" font-family="Georgia, 'Times New Roman', serif" letter-spacing="10">MELBOURNEWEST</text>
+  <text x="512" y="170" text-anchor="middle" fill="#F3E4B1" font-size="44" font-family="Arial, sans-serif" letter-spacing="6">REAL ESTATE</text>
+</svg>

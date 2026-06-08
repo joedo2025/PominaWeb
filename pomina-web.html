@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f2747">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MelbourneWest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="app-icon.png">
+    <link rel="icon" type="image/png" href="app-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <title>Pomina Real Estate Tools</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --gold: #d6b866;
+            --gold-soft: #f3e4b1;
+            --navy-deep: #0c1d35;
+            --navy-mid: #17365d;
+        }
+        body {
+            font-family: Inter, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(212, 175, 55, 0.20), transparent 26%),
+                radial-gradient(circle at top right, rgba(255, 232, 172, 0.12), transparent 20%),
+                linear-gradient(160deg, #071426 0%, #0f2747 42%, #17365d 100%);
+            min-height: 100vh;
+            padding: 24px;
+            color: #14263f;
+        }
+        body.standalone-mode {
+            padding-top: max(24px, env(safe-area-inset-top));
+            padding-right: max(24px, env(safe-area-inset-right));
+            padding-bottom: max(24px, env(safe-area-inset-bottom));
+            padding-left: max(24px, env(safe-area-inset-left));
+        }
+        .container { max-width: 1080px; margin: 0 auto; }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            margin-bottom: 30px;
+            padding: 28px 32px;
+            background: linear-gradient(180deg, rgba(255, 252, 246, 0.98), rgba(247, 240, 227, 0.96));
+            border: 1px solid rgba(214, 184, 102, 0.28);
+            border-radius: 28px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 24px 60px rgba(30, 40, 60, 0.18);
+        }
+        .logo {
+            display: block;
+            width: 280px;
+            max-width: 100%;
+            height: auto;
+            flex-shrink: 0;
+            mix-blend-mode: multiply;
+        }
+        .header-info { flex: 1; text-align: right; }
+        .brand-title {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(214, 184, 102, 0.14);
+            color: #8a6a20;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        h1 {
+            text-align: right;
+            color: #8f2f2a;
+            margin-bottom: 12px;
+            font-size: 2.9em;
+            line-height: 1.05;
+            text-shadow: 0 8px 24px rgba(0,0,0,0.18);
+        }
+        .header-copy {
+            max-width: 560px;
+            margin-left: auto;
+            margin-bottom: 16px;
+            color: #5c4d36;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .company-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 14px;
+            color: #5a4632;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .company-details p {
+            margin: 0;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.56);
+            border: 1px solid rgba(214, 184, 102, 0.20);
+        }
+        .card {
+            background: linear-gradient(180deg, rgba(255, 252, 246, 0.98), rgba(249, 244, 234, 0.96));
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(214, 184, 102, 0.22);
+            box-shadow: 0 24px 50px rgba(8, 21, 45, 0.24);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 28px;
+            right: 28px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(214, 184, 102, 0), rgba(214, 184, 102, 0.95), rgba(214, 184, 102, 0));
+        }
+        .card h2 {
+            color: #122947;
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e3d4a1;
+            font-size: 1.45rem;
+            position: relative;
+        }
+        .card h2::after {
+            content: '';
+            display: block;
+            width: 72px;
+            height: 3px;
+            margin-top: 10px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+        }
+        .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+        .tab {
+            padding: 12px 20px;
+            background: linear-gradient(180deg, #f0e7cf, #e1d1a3);
+            color: #3b2a10;
+            border: 1px solid #d7c187;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            transition: all 0.22s ease;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+        .tab:hover { background: linear-gradient(180deg, #f5ecd7, #e7d39f); transform: translateY(-1px); }
+        .tab.active {
+            background: linear-gradient(135deg, #0a1f3d, #183d69);
+            color: #f8e9b8;
+            border-color: transparent;
+            box-shadow: 0 12px 24px rgba(12, 28, 53, 0.30);
+        }
+        .form-group { margin-bottom: 16px; }
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 700;
+            color: #29415f;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1.5px solid #d8cda8;
+            border-radius: 14px;
+            font-size: 15px;
+            background: #fffdf8;
+            color: #14263f;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        input:focus, select:focus {
+            border-color: #b89443;
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(184, 148, 67, 0.16);
+        }
+        button {
+            width: 100%;
+            padding: 14px 18px;
+            background: linear-gradient(135deg, #0d2242, #1b456f);
+            color: #fff5d6;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+            box-shadow: 0 14px 24px rgba(10, 24, 46, 0.24);
+        }
+        button:hover { transform: translateY(-1px); filter: brightness(1.02); }
+        .result {
+            background: linear-gradient(180deg, #fffdf7 0%, #f5efdf 100%);
+            border: 1px solid #e5d7ab;
+            border-radius: 18px;
+            padding: 22px;
+            margin-top: 20px;
+        }
+        .result h3 {
+            color: #112947;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        .result p { margin: 8px 0; color: #4c5d74; }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 15px;
+            overflow: hidden;
+            border-radius: 14px;
+            border: 1px solid #e3d6ad;
+        }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #eee4c6; }
+        th { background: #112947; color: #fff3cf; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fff9ea; }
+        .highlight { background: #f7edd0; font-weight: bold; }
+        .warning {
+            background: linear-gradient(180deg, #fff7dc, #fff1bf);
+            color: #7b5b00;
+            padding: 15px;
+            border-radius: 14px;
+            margin-top: 10px;
+            border: 1px solid #f1dc8e;
+        }
+        .success {
+            background: linear-gradient(180deg, #e4f8ec, #d8f0e3);
+            color: #155b39;
+            padding: 15px;
+            border-radius: 14px;
+            margin-top: 10px;
+            border: 1px solid #b9e4ca;
+        }
+        .btn-row { display: flex; gap: 10px; margin-bottom: 16px; }
+        .btn-row button { width: auto; flex: 1; padding: 12px; font-size: 14px; }
+        .add-btn { background: #28a745; }
+        .edit-btn { background: #ffc107; color: #333; }
+        .delete-btn { background: #dc3545; }
+        .action-btn { padding: 8px 16px; font-size: 12px; width: auto; }
+        .view-btn { background: linear-gradient(135deg, #102848, #1c456f); }
+        .copy-btn { background: linear-gradient(135deg, #7b6740, #9a8151); }
+        .client-detail {
+            background: linear-gradient(180deg, #fffdf8, #f7f1e4);
+            padding: 16px;
+            border-radius: 18px;
+            margin-bottom: 12px;
+            border: 1px solid #e4d7ac;
+            box-shadow: 0 12px 24px rgba(25, 32, 53, 0.08);
+        }
+        .client-detail p { margin: 5px 0; }
+        .client-detail strong { color: #1e3c72; }
+        .client-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .client-summary p { margin: 0; font-size: 16px; }
+        .client-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .client-extra {
+            display: none;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid #e6dab1;
+            color: #4d617c;
+        }
+        .data-tools { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+        .data-tools button { width: auto; flex: 1; min-width: 180px; }
+        .utility-tools { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+        .utility-tools button { width: auto; flex: 1; min-width: 180px; }
+        .tab-content { scroll-margin-top: 20px; }
+        .mobile-quick-actions {
+            display: none;
+        }
+        .iphone-only {
+            display: none;
+        }
+        .desktop-only {
+            display: block;
+        }
+        .quick-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #0c2342, #1b456f);
+            color: #fff2c8;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 10px 18px rgba(10, 24, 46, 0.22);
+        }
+        .section-note {
+            margin-bottom: 16px;
+            color: #6b5a3a;
+            font-size: 14px;
+        }
+        .form-section {
+            margin-bottom: 16px;
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(214, 184, 102, 0.18);
+        }
+        .form-section-title {
+            margin-bottom: 12px;
+            color: #122947;
+            font-size: 0.98rem;
+            font-weight: 700;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        .floating-top {
+            position: fixed;
+            right: 14px;
+            bottom: 18px;
+            z-index: 30;
+            display: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 999px;
+            border: 1px solid rgba(214, 184, 102, 0.32);
+            background: linear-gradient(135deg, #0d2242, #1b456f);
+            color: #fff2c8;
+            box-shadow: 0 12px 24px rgba(10, 24, 46, 0.28);
+        }
+        .loading {
+            text-align: center;
+            padding: 22px;
+            color: #4e6787;
+            background: #fffaf0;
+            border: 1px dashed #dcc98d;
+            border-radius: 16px;
+        }
+        .page-footer {
+            margin-top: 28px;
+            padding: 20px 24px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(11, 24, 44, 0.82), rgba(23, 49, 86, 0.72));
+            border: 1px solid rgba(214, 184, 102, 0.24);
+            color: #fff4d4;
+            text-align: center;
+            box-shadow: 0 18px 36px rgba(3, 12, 27, 0.28);
+        }
+        .page-footer strong {
+            display: block;
+            margin-bottom: 6px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 18px;
+            letter-spacing: 0.03em;
+        }
+        .page-footer p {
+            margin: 4px 0;
+            color: rgba(255, 244, 212, 0.86);
+            font-size: 14px;
+        }
+        .print-timestamp {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(214, 184, 102, 0.28);
+            color: rgba(255, 244, 212, 0.88);
+            font-size: 13px;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                color: #1b2d46;
+            }
+            .header,
+            .card,
+            .page-footer {
+                background: white;
+                box-shadow: none;
+                border: 1px solid #d7c58f;
+            }
+            .header {
+                margin-bottom: 18px;
+            }
+            .tabs,
+            .btn-row,
+            .data-tools,
+            .utility-tools,
+            button,
+            input[type="file"] {
+                display: none !important;
+            }
+            .tab-content,
+            .client-panel,
+            .client-extra {
+                display: block !important;
+            }
+            .client-actions {
+                display: none !important;
+            }
+            .logo {
+                box-shadow: none;
+                border: none;
+            }
+        }
+        @media (max-width: 600px) {
+            body { padding: 16px; }
+            .header { flex-direction: column; align-items: flex-start; padding: 22px 20px; }
+            .header-info { width: 100%; text-align: left; }
+            .logo { width: 220px; }
+            .eyebrow { margin-bottom: 12px; }
+            .tabs { flex-direction: column; }
+            h1 { font-size: 2em; text-align: left; }
+            .header-copy { margin-left: 0; }
+            .company-details { grid-template-columns: 1fr; font-size: 14px; }
+            .client-summary { flex-direction: column; align-items: flex-start; }
+            .client-actions { width: 100%; }
+            .client-actions button { flex: 1 1 140px; }
+            .card { padding: 22px 18px; border-radius: 20px; }
+        }
+        @media (max-width: 430px) {
+            body {
+                padding: 10px;
+            }
+            body.standalone-mode {
+                padding-top: max(14px, env(safe-area-inset-top));
+                padding-right: max(10px, env(safe-area-inset-right));
+                padding-bottom: max(14px, env(safe-area-inset-bottom));
+                padding-left: max(10px, env(safe-area-inset-left));
+            }
+            .container {
+                max-width: 100%;
+            }
+            .header {
+                gap: 18px;
+                padding: 16px;
+                border-radius: 20px;
+                margin-bottom: 16px;
+            }
+            .logo {
+                width: 180px;
+            }
+            .eyebrow {
+                font-size: 10px;
+                padding: 6px 10px;
+            }
+            h1 {
+                font-size: 1.45rem;
+                margin-bottom: 8px;
+            }
+            .header-copy {
+                font-size: 13px;
+                margin-bottom: 12px;
+            }
+            .company-details {
+                gap: 8px;
+            }
+            .company-details p {
+                padding: 10px 12px;
+                font-size: 12px;
+                line-height: 1.45;
+            }
+            .card {
+                padding: 16px 14px;
+                border-radius: 18px;
+                margin-bottom: 14px;
+            }
+            .card::before {
+                left: 14px;
+                right: 14px;
+            }
+            .card h2 {
+                font-size: 1.15rem;
+                margin-bottom: 16px;
+            }
+            .mobile-quick-actions {
+                position: sticky;
+                top: 10px;
+                z-index: 20;
+                display: flex;
+                gap: 8px;
+                margin-bottom: 14px;
+                overflow-x: auto;
+                padding-bottom: 4px;
+                -webkit-overflow-scrolling: touch;
+            }
+            .mobile-quick-actions::-webkit-scrollbar {
+                display: none;
+            }
+            .quick-chip {
+                flex: 0 0 auto;
+                min-height: 42px;
+                padding: 10px 12px;
+                font-size: 12px;
+                white-space: nowrap;
+            }
+            .tabs {
+                flex-direction: row;
+                gap: 8px;
+                margin-bottom: 16px;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 2px;
+                scroll-snap-type: x proximity;
+            }
+            .tabs::-webkit-scrollbar {
+                display: none;
+            }
+            .tab {
+                width: auto;
+                min-width: 154px;
+                text-align: center;
+                font-size: 14px;
+                padding: 13px 14px;
+                flex: 0 0 auto;
+                scroll-snap-align: start;
+            }
+            .section-note {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+            .form-section {
+                padding: 14px 12px;
+                border-radius: 16px;
+                margin-bottom: 12px;
+            }
+            .form-section-title {
+                font-size: 0.92rem;
+            }
+            .form-group {
+                margin-bottom: 12px;
+            }
+            label {
+                font-size: 13px;
+                margin-bottom: 6px;
+            }
+            input, select {
+                font-size: 16px;
+                padding: 13px 12px;
+            }
+            button {
+                min-height: 48px;
+                font-size: 15px;
+                padding: 12px 14px;
+            }
+            .btn-row,
+            .data-tools,
+            .utility-tools,
+            .client-actions {
+                flex-direction: column;
+            }
+            .btn-row button,
+            .data-tools button,
+            .utility-tools button,
+            .client-actions button {
+                width: 100%;
+                min-width: 0;
+            }
+            .result {
+                padding: 16px;
+                border-radius: 16px;
+            }
+            .result h3 {
+                font-size: 1.05rem;
+            }
+            .result p,
+            .warning p,
+            .success p {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                white-space: nowrap;
+            }
+            th, td {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+            .client-detail {
+                padding: 14px;
+                border-radius: 16px;
+            }
+            .client-summary p {
+                font-size: 15px;
+            }
+            .client-extra p {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+            .page-footer {
+                margin-top: 18px;
+                padding: 16px 14px;
+                border-radius: 18px;
+            }
+            .page-footer strong {
+                font-size: 16px;
+            }
+            .page-footer p,
+            .print-timestamp {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+            .floating-top.show {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+        body.force-mobile {
+            padding: 10px;
+        }
+        body.force-mobile.standalone-mode {
+            padding-top: max(14px, env(safe-area-inset-top));
+            padding-right: max(10px, env(safe-area-inset-right));
+            padding-bottom: max(14px, env(safe-area-inset-bottom));
+            padding-left: max(10px, env(safe-area-inset-left));
+        }
+        body.force-mobile .container {
+            max-width: 100%;
+        }
+        body.force-mobile .header {
+            gap: 18px;
+            padding: 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        body.force-mobile .header-info {
+            width: 100%;
+            text-align: left;
+        }
+        body.force-mobile .logo {
+            width: 180px;
+        }
+        body.force-mobile .eyebrow {
+            font-size: 10px;
+            padding: 6px 10px;
+            margin-bottom: 12px;
+        }
+        body.force-mobile h1 {
+            font-size: 1.45rem;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+        body.force-mobile .header-copy {
+            font-size: 13px;
+            margin-bottom: 12px;
+            margin-left: 0;
+        }
+        body.force-mobile .company-details {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        body.force-mobile .company-details p {
+            padding: 10px 12px;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+        body.force-mobile .card {
+            padding: 16px 14px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+        }
+        body.force-mobile .card::before {
+            left: 14px;
+            right: 14px;
+        }
+        body.force-mobile .card h2 {
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+        }
+        body.force-mobile .mobile-quick-actions {
+            position: sticky;
+            top: 10px;
+            z-index: 20;
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+        body.force-mobile .mobile-quick-actions::-webkit-scrollbar,
+        body.force-mobile .tabs::-webkit-scrollbar {
+            display: none;
+        }
+        body.force-mobile .quick-chip {
+            flex: 0 0 auto;
+            min-height: 42px;
+            padding: 10px 12px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        body.force-mobile .tabs {
+            flex-direction: row;
+            gap: 8px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+            flex-wrap: nowrap;
+            padding-bottom: 2px;
+            scroll-snap-type: x proximity;
+        }
+        body.force-mobile .tab {
+            width: auto;
+            min-width: 154px;
+            text-align: center;
+            font-size: 14px;
+            padding: 13px 14px;
+            flex: 0 0 auto;
+            scroll-snap-align: start;
+        }
+        body.force-mobile .section-note {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        body.force-mobile .form-section {
+            padding: 14px 12px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+        body.force-mobile .form-section-title {
+            font-size: 0.92rem;
+        }
+        body.force-mobile .form-group {
+            margin-bottom: 12px;
+        }
+        body.force-mobile label {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        body.force-mobile input,
+        body.force-mobile select {
+            font-size: 16px;
+            padding: 13px 12px;
+        }
+        body.force-mobile button {
+            min-height: 48px;
+            font-size: 15px;
+            padding: 12px 14px;
+        }
+        body.force-mobile .btn-row,
+        body.force-mobile .data-tools,
+        body.force-mobile .utility-tools,
+        body.force-mobile .client-actions {
+            flex-direction: column;
+        }
+        body.force-mobile .btn-row button,
+        body.force-mobile .data-tools button,
+        body.force-mobile .utility-tools button,
+        body.force-mobile .client-actions button {
+            width: 100%;
+            min-width: 0;
+        }
+        body.force-mobile .result {
+            padding: 16px;
+            border-radius: 16px;
+        }
+        body.force-mobile .result h3 {
+            font-size: 1.05rem;
+        }
+        body.force-mobile .result p,
+        body.force-mobile .warning p,
+        body.force-mobile .success p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        body.force-mobile table {
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            white-space: nowrap;
+        }
+        body.force-mobile th,
+        body.force-mobile td {
+            padding: 10px 12px;
+            font-size: 13px;
+        }
+        body.force-mobile .client-detail {
+            padding: 14px;
+            border-radius: 16px;
+        }
+        body.force-mobile .client-summary {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        body.force-mobile .client-summary p {
+            font-size: 15px;
+        }
+        body.force-mobile .client-extra p {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        body.force-mobile .page-footer {
+            margin-top: 18px;
+            padding: 16px 14px;
+            border-radius: 18px;
+        }
+        body.force-mobile .page-footer strong {
+            font-size: 16px;
+        }
+        body.force-mobile .page-footer p,
+        body.force-mobile .print-timestamp {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        body.force-mobile .floating-top.show {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        body.force-mobile .desktop-only {
+            display: none !important;
+        }
+        body.force-mobile .iphone-only {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="mobile-quick-actions">
+            <a class="quick-chip" href="#calculators">Calculators</a>
+            <a class="quick-chip" href="#properties">Properties</a>
+            <a class="quick-chip" href="#clients">Clients</a>
+            <a class="quick-chip" href="#stamp">Stamp</a>
+            <a class="quick-chip" href="#yield">Yield</a>
+        </div>
+        <header class="header">
+            <img src="logo.png" alt="Pomina Logo" class="logo">
+            <div class="header-info">
+                <div class="eyebrow">Property tools and client workflow</div>
+                <h1 class="brand-title" style="color: #0a1f3d;">Pomina Real Estate Tools</h1>
+                <p class="header-copy desktop-only">A cleaner all-in-one workspace for quick property calculations, rent checks, and private client management.</p>
+                <p class="header-copy iphone-only">Fast property tools designed for quick use on iPhone.</p>
+                <div class="company-details">
+                    <p><strong>Pomina Real Estate</strong></p>
+                    <p>1/2 Gordon Street Maribyrnong VIC 3032</p>
+                    <p>Website: www.melbournewest.com.au</p>
+                    <p>Phone: +61 402889669</p>
+                    <p>ABN: 70 632928 048 | Licence No: 084144L</p>
+                    <p>
+    <a href="https://www.facebook.com/profile.php?id=100065086656772" target="_blank" style="color: #1877f2; text-decoration: none; margin-right: 10px;">📘 Facebook</a>
+    <a href="https://www.youtube.com/@melbournewestrealestate4475" target="_blank" style="color: #FF0000; font-weight: bold;">📺 YouTube</a>
+</p>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Calculator Section -->
+        <div class="card" id="calculators">
+            <h2>Calculators</h2>
+            <div class="utility-tools">
+                <button onclick="printPage()">Print / Save PDF</button>
+            </div>
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('stamp')">1. Stamp Duty</button>
+                <button class="tab" onclick="showTab('yield')">2. Gross Yield</button>
+                <button class="tab" onclick="showTab('netyield')">3. Net Yield</button>
+                <button class="tab" onclick="showTab('compare')">4. Compare</button>
+                <button class="tab" onclick="showTab('rent')">5. Rental Schedule</button>
+                <button class="tab" onclick="showTab('increase')">6. Rent Increase</button>
+            </div>
+            <p class="iphone-only section-note">Tip: use the quick actions above and swipe the tabs left or right.</p>
+            
+            <!-- Stamp Duty -->
+            <div id="stamp" class="tab-content">
+                <div class="form-group">
+                    <label>Property Price ($)</label>
+                    <input type="number" id="stampPrice" placeholder="Enter property price">
+                </div>
+                <div class="form-group">
+                    <label>Foreign Investor?</label>
+                    <select id="stampForeign">
+                        <option value="no">No</option>
+                        <option value="yes">Yes (custom surcharge)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Foreign Investor Surcharge (%)</label>
+                    <input type="number" id="stampForeignRate" placeholder="Enter surcharge percentage" value="8" min="0" step="0.1">
+                </div>
+                <button onclick="calcStampDuty()">Calculate</button>
+                <div id="stampResult"></div>
+            </div>
+            
+            <!-- Gross Yield -->
+            <div id="yield" class="tab-content" style="display:none;">
+                <p class="section-note">Enter any 2 values to calculate the 3rd. Leave one field empty to solve for it.</p>
+                <div class="form-section">
+                    <div class="form-section-title">Rental Input</div>
+                    <div class="form-group">
+                        <label>Weekly Rent ($)</label>
+                        <input type="number" id="yieldRent" placeholder="Enter weekly rent" oninput="calcGrossYield()">
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div class="form-section-title">Property & Yield</div>
+                    <div class="form-group">
+                        <label>Property Price ($)</label>
+                        <input type="number" id="yieldPrice" placeholder="Enter property price" oninput="calcGrossYield()">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Gross Yield (%)</label>
+                        <input type="number" id="yieldTarget" placeholder="Enter target yield" oninput="calcGrossYield()">
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button onclick="calcGrossYield()">Calculate</button>
+                    <button onclick="clearGrossYield()">Clear</button>
+                </div>
+                <div id="yieldResult"></div>
+            </div>
+            
+            <!-- Net Yield -->
+            <div id="netyield" class="tab-content" style="display:none;">
+                <div class="form-section">
+                    <div class="form-section-title">Property and Rental</div>
+                    <div class="form-group">
+                        <label>Property Value ($)</label>
+                        <input type="number" id="netPrice" placeholder="Enter property price">
+                    </div>
+                    <div class="form-group">
+                        <label>Rental Income - Weekly Rent ($)</label>
+                        <input type="number" id="netRent" placeholder="Enter weekly rent">
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div class="form-section-title">Annual Costs</div>
+                    <div class="form-group">
+                        <label>Bank Loan / Interest ($ per year)</label>
+                        <input type="number" id="netBankCost" placeholder="Enter annual bank cost">
+                    </div>
+                    <div class="form-group">
+                        <label>Council Rates ($ per year)</label>
+                        <input type="number" id="netCouncilRates" placeholder="Enter annual council rates">
+                    </div>
+                    <div class="form-group">
+                        <label>Utility ($ per year)</label>
+                        <input type="number" id="netUtilityCost" placeholder="Enter annual utility cost">
+                    </div>
+                    <div class="form-group">
+                        <label>Body Corporate ($ per year)</label>
+                        <input type="number" id="netBodyCorporate" placeholder="Enter annual body corporate cost">
+                    </div>
+                    <div class="form-group">
+                        <label>Insurance ($ per year)</label>
+                        <input type="number" id="netInsurance" placeholder="Enter annual insurance cost">
+                    </div>
+                    <div class="form-group">
+                        <label>Agent Management Fee ($ per year)</label>
+                        <input type="number" id="netAgentFee" placeholder="Enter annual agent fee">
+                    </div>
+                </div>
+                <button onclick="calcNetYield()">Calculate</button>
+                <div id="netYieldResult"></div>
+            </div>
+            
+            <!-- Compare Properties -->
+            <div id="compare" class="tab-content" style="display:none;">
+                <div class="form-group">
+                    <label>Property 1 Name</label>
+                    <input type="text" id="comp1Name" placeholder="e.g., 64 Seventh Ave">
+                </div>
+                <div class="form-group">
+                    <label>Property 1 Price ($)</label>
+                    <input type="number" id="comp1Price" placeholder="Price">
+                </div>
+                <div class="form-group">
+                    <label>Property 1 Weekly Rent ($)</label>
+                    <input type="number" id="comp1Rent" placeholder="Weekly rent">
+                </div>
+                <hr style="margin: 15px 0;">
+                <div class="form-group">
+                    <label>Property 2 Name</label>
+                    <input type="text" id="comp2Name" placeholder="e.g., 123 Main St">
+                </div>
+                <div class="form-group">
+                    <label>Property 2 Price ($)</label>
+                    <input type="number" id="comp2Price" placeholder="Price">
+                </div>
+                <div class="form-group">
+                    <label>Property 2 Weekly Rent ($)</label>
+                    <input type="number" id="comp2Rent" placeholder="Weekly rent">
+                </div>
+                <button onclick="compareProperties()">Compare</button>
+                <div id="compareResult"></div>
+            </div>
+            
+            <!-- Rental Schedule (CAV) -->
+            <div id="rent" class="tab-content" style="display:none;">
+                <div class="form-group">
+                    <label>Input Period</label>
+                    <select id="rentPeriod">
+                        <option value="weekly">Weekly</option>
+                        <option value="fortnightly">Fortnightly</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="yearly">Yearly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount ($)</label>
+                    <input type="number" id="rentAmount" placeholder="Enter amount">
+                </div>
+                <button onclick="calcRentSchedule()">Calculate (CAV Formula)</button>
+                <div id="rentResult"></div>
+            </div>
+            
+            <!-- Rent Increase (CAV) -->
+            <div id="increase" class="tab-content" style="display:none;">
+                <div class="form-group">
+                    <label>Current Weekly Rent ($)</label>
+                    <input type="number" id="currentRent" placeholder="Current rent">
+                </div>
+                <div class="form-group">
+                    <label>CPI Increase (%)</label>
+                    <input type="number" id="cpiRate" placeholder="Enter CPI rate" value="3.3" min="0" step="0.1">
+                </div>
+                <button onclick="calcRentIncrease()">Calculate New Rent</button>
+                <div id="increaseResult"></div>
+            </div>
+        </div>
+        
+        
+<!-- Staff Management -->
+<div class="card" id="staff-management">
+    <h2>Staff Management</h2>
+    <div class="utility-tools">
+        <button onclick="exportStaff()">Export Staff Data</button>
+        <button onclick="triggerImportStaff()">Import Staff Data</button>
+    </div>
+    <input type="file" id="importStaffFile" accept="application/json" style="display:none;" onchange="importStaff(event)">
+    
+    <div class="btn-row">
+        <button class="add-btn" onclick="showAddStaff()">+ Add Staff Entry</button>
+        <button onclick="listAllStaff()">Refresh List</button>
+    </div>
+
+    <div id="addStaffForm" style="display:none; margin: 15px 0; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+        <h3>Add Entry</h3>
+        <div class="form-group"><label>Staff Name *</label><input type="text" id="staffName" placeholder="Employee Name"></div>
+        <div class="form-group"><label>Property Address *</label><input type="text" id="staffAddress" placeholder="Address (Leave blank for payment)"></div>
+        <div class="form-group">
+            <label>Entry Type</label>
+            <select id="staffType">
+                <option value="Sale">Sale Referral</option>
+                <option value="Rent">Rent Referral</option>
+                <option value="Payment">Payment from Company</option>
+            </select>
+        </div>
+        <div class="form-group"><label>Amount ($) *</label><input type="number" id="staffAmount" placeholder="0.00" step="0.01"></div>
+        <div class="form-group"><label>Date</label><input type="date" id="staffDate"></div>
+        <div class="form-group"><label>Comment</label><input type="text" id="staffComment" placeholder="Notes"></div>
+        <button onclick="saveStaff()">Save Entry</button>
+    </div>
+
+    <div id="staffSummary" style="margin-bottom: 20px; padding: 20px; background: linear-gradient(135deg, rgba(243, 228, 177, 0.4), rgba(255, 252, 246, 0.6)); border-radius: 24px; border: 1px solid #d6b866; box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);">
+        <h3 style="font-size: 1.1rem; color: #122947; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; font-family: Georgia, serif;">
+            <span style="font-size: 1.4rem;">💰</span> Staff Balance Dashboard
+        </h3>
+        <div id="summaryList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px;"></div>
+    </div>
+
+    <div class="form-group" style="display: flex; gap: 8px;">
+        <input type="text" id="staffSearch" placeholder="Search by staff or address..." onkeyup="searchStaff()" style="flex: 1;">
+        <button onclick="clearStaffSearch()" style="width: auto; flex: 0 0 auto; background: #6c757d; padding: 0 15px;">Clear</button>
+    </div>
+
+    <div id="staffList"><div class="loading">Loading...</div></div>
+</div>
+
+<!-- Property Management Section -->
+        <div class="card" id="properties">
+            <h2>Property Management</h2>
+            <div class="utility-tools">
+                <button onclick="exportProperties()">Export Properties</button>
+                <button onclick="triggerImportProperties()">Import Properties</button>
+            </div>
+            <input type="file" id="importPropertiesFile" accept="application/json" style="display:none;" onchange="importProperties(event)">
+            
+            <div class="btn-row">
+                <button class="add-btn" onclick="showAddProperty()">+ Add Property</button>
+                <button onclick="listAllProperties()">Refresh List</button>
+            </div>
+            
+            <div id="addPropertyForm" style="display:none; margin: 15px 0; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                <h3>Add New Property</h3>
+                <div class="form-group"><label>Address *</label><input type="text" id="propAddress" placeholder="Property Address"></div>
+                <div class="form-group"><label>Price ($)</label><input type="number" id="propPrice" placeholder="Listing Price"></div>
+                <div class="form-group"><label>Weekly Rent ($)</label><input type="number" id="propRent" placeholder="Weekly Rent"></div>
+                <div class="form-group"><label>Property Type</label>
+                    <select id="propType">
+                        <option value="house">House</option>
+                        <option value="apartment">Apartment</option>
+                        <option value="unit">Unit</option>
+                        <option value="townhouse">Townhouse</option>
+                        <option value="land">Land</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Bedrooms</label><input type="number" id="propBedrooms" placeholder="Bedrooms" min="0"></div>
+                <div class="form-group"><label>Bathrooms</label><input type="number" id="propBathrooms" placeholder="Bathrooms" min="0"></div>
+                <div class="form-group"><label>Garage</label><input type="number" id="propGarage" placeholder="Garage spaces" min="0"></div>
+                <div class="form-group"><label>Land Size (sqm)</label><input type="number" id="propLand" placeholder="Land Size"></div>
+                <div class="form-group"><label>Status</label>
+                    <select id="propStatus">
+                        <option value="available">Available</option>
+                        <option value="under-offer">Under Offer</option>
+                        <option value="sold">Sold</option>
+                        <option value="rented">Rented</option>
+                        <option value="off-market">Off Market</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Listing Date</label><input type="date" id="propListed"></div>
+                <div class="form-group"><label>Description / Notes</label><input type="text" id="propNotes" placeholder="Description or notes"></div>
+                <button onclick="saveProperty()">Save Property</button>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" id="propertySearch" placeholder="Search by address or status..." onkeyup="searchProperties()">
+            </div>
+            
+            <div id="propertiesList"><div class="loading">Loading...</div></div>
+        </div>
+        
+        <!-- Client Management Section -->
+        <div class="card desktop-only" id="clients">
+            <h2>Client Management (Shared with CLI)</h2>
+            <p style="color: #666; margin-bottom: 15px; font-size: 14px;">Data syncs with Python CLI version at ~/Desktop/pomina_clients.json</p>
+            <div class="data-tools">
+                <button onclick="exportClients()">Export Client Data</button>
+                <button onclick="triggerImportClients()">Import Client Data</button>
+            </div>
+            <input type="file" id="importClientsFile" accept="application/json" style="display:none;" onchange="importClients(event)">
+            
+            <!-- Client Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="showClientTab('buyers')">Buyers</button>
+                <button class="tab" onclick="showClientTab('renters')">Renters</button>
+            </div>
+            
+            <div id="buyersPanel" class="client-panel">
+                <div class="btn-row">
+                    <button class="add-btn" onclick="showAddClient('buyers')">+ Add Buyer</button>
+                    <button onclick="listAllClients('buyers')">Refresh List</button>
+                </div>
+                <div id="addBuyerForm" style="display:none; margin: 15px 0; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <h3>Add New Buyer</h3>
+                    <div class="form-group"><label>Full Name *</label><input type="text" id="buyerName" placeholder="Full Name"></div>
+                    <div class="form-group"><label>Phone *</label><input type="text" id="buyerPhone" placeholder="Phone"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="buyerEmail" placeholder="Email"></div>
+                    <div class="form-group"><label>Address</label><input type="text" id="buyerAddress" placeholder="Current Address"></div>
+                    <div class="form-group"><label>Property Interest</label><input type="text" id="buyerProperty" placeholder="Property Interested In"></div>
+                    <div class="form-group"><label>Budget ($)</label><input type="text" id="buyerBudget" placeholder="Budget"></div>
+                    <div class="form-group"><label>Notes</label><input type="text" id="buyerNotes" placeholder="Notes"></div>
+                    <button onclick="saveClient('buyers')">Save Buyer</button>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="buyerSearch" placeholder="Search by name or phone..." onkeyup="searchClients('buyers')">
+                </div>
+                <div id="buyersList"><div class="loading">Loading...</div></div>
+            </div>
+            
+            <div id="rentersPanel" class="client-panel" style="display:none;">
+                <div class="btn-row">
+                    <button class="add-btn" onclick="showAddClient('renters')">+ Add Renter</button>
+                    <button onclick="listAllClients('renters')">Refresh List</button>
+                </div>
+                <div id="addRenterForm" style="display:none; margin: 15px 0; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <h3>Add New Renter</h3>
+                    <div class="form-group"><label>Full Name *</label><input type="text" id="renterName" placeholder="Full Name"></div>
+                    <div class="form-group"><label>Phone *</label><input type="text" id="renterPhone" placeholder="Phone"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="renterEmail" placeholder="Email"></div>
+                    <div class="form-group"><label>Address</label><input type="text" id="renterAddress" placeholder="Current Address"></div>
+                    <div class="form-group"><label>Property Interest</label><input type="text" id="renterProperty" placeholder="Property Interested In"></div>
+                    <div class="form-group"><label>Budget ($)</label><input type="text" id="renterBudget" placeholder="Budget"></div>
+                    <div class="form-group"><label>Notes</label><input type="text" id="renterNotes" placeholder="Notes"></div>
+                    <button onclick="saveClient('renters')">Save Renter</button>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="renterSearch" placeholder="Search by name or phone..." onkeyup="searchClients('renters')">
+                </div>
+                <div id="rentersList"><div class="loading">Loading...</div></div>
+            </div>
+        </div>
+    </div>
+    <footer class="page-footer">
+        <strong>Pomina Real Estate</strong>
+        <p class="desktop-only">Premium property tools for investment, rental analysis, and client workflow.</p>
+        <p class="iphone-only">MelbourneWest Mobile for quick property calculations on the go.</p>
+        <p>1/2 Gordon Street Maribyrnong VIC 3032 | Phone: +61 402889669</p>
+        <p>Website: <a href="https://www.melbournewest.com.au" target="_blank" style="color: #fff4d4;">www.melbournewest.com.au</a> | ABN: 70 632928 048</p>
+        <p><a href="https://www.facebook.com/profile.php?id=100065086656772" target="_blank" style="color: #1877f2; font-weight: bold;">📘 Facebook Page</a></p>
+        <p class="print-timestamp" id="printTimestamp">Print time: Ready</p>
+    </footer>
+    <button class="floating-top" id="backToTop" onclick="scrollToTop()" aria-label="Back to top">↑</button>
+    
+    <script>
+        const API_URL = '';
+        const ADMIN_PASSWORD = 'CQC13';
+        let clients = { buyers: [], renters: [] };
+
+        function enableStandaloneMode() {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            if (isStandalone) {
+                document.body.classList.add('standalone-mode');
+            }
+        }
+
+        function enableForcedMobileMode() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('mode') === 'iphone') {
+                document.body.classList.add('force-mobile');
+            }
+        }
+
+        function formatPrintTimestamp() {
+            return new Date().toLocaleString('en-AU', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+            });
+        }
+
+        function updatePrintTimestamp() {
+            const el = document.getElementById('printTimestamp');
+            if (!el) return;
+            el.textContent = 'Print time: ' + formatPrintTimestamp();
+        }
+
+        function printPage() {
+            updatePrintTimestamp();
+            window.print();
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleBackToTop() {
+            const button = document.getElementById('backToTop');
+            if (!button) return;
+            button.classList.toggle('show', window.scrollY > 320);
+        }
+        
+        window.addEventListener('beforeprint', updatePrintTimestamp);
+        window.addEventListener('scroll', toggleBackToTop, { passive: true });
+        enableStandaloneMode();
+        enableForcedMobileMode();
+        toggleBackToTop();
+
+        // Load clients from server
+async function loadClientsFromServer() {
+    try {
+        const response = await fetch(API_URL + '/api/clients');
+        if (response.ok) {
+            clients = await response.json();
+        }
+    } catch (e) {
+        console.log('Server not running, using local data');
+        // Load from localStorage as fallback
+        const stored = localStorage.getItem('pomina_clients');
+        if (stored) {
+            clients = JSON.parse(stored);
+        }
+    }
+}
+        
+        // Tab functionality - Calculators
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+            document.querySelectorAll('.card .tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).style.display = 'block';
+            event.target.classList.add('active');
+        }
+        
+        // Tab functionality - Clients
+        let currentClientTab = 'buyers';
+        function showClientTab(type) {
+            document.querySelectorAll('.client-panel').forEach(p => p.style.display = 'none');
+            document.querySelectorAll('.card .tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(type + 'Panel').style.display = 'block';
+            event.target.classList.add('active');
+            currentClientTab = type;
+            listAllClients(type);
+        }
+        
+        // ===== CALCULATOR FUNCTIONS =====
+        
+        function calcStampDuty() {
+            const price = parseFloat(document.getElementById('stampPrice').value);
+            const isForeign = document.getElementById('stampForeign').value === 'yes';
+            const foreignRate = parseFloat(document.getElementById('stampForeignRate').value) || 0;
+            if (!price) return alert('Please enter property price');
+            
+            let duty;
+            if (price <= 130000) duty = price * 0.014;
+            else if (price <= 440000) duty = 1820 + (price - 130000) * 0.024;
+            else if (price <= 550000) duty = 9260 + (price - 440000) * 0.030;
+            else if (price <= 950000) duty = 12560 + (price - 550000) * 0.035;
+            else duty = 26560 + (price - 950000) * 0.055;
+            
+            if (isForeign) duty += price * (foreignRate / 100);
+            
+            document.getElementById('stampResult').innerHTML = `
+                <div class="result">
+                    <h3>Stamp Duty: $${duty.toLocaleString('en-AU', {minimumFractionDigits: 2})}</h3>
+                    ${isForeign ? '<div class="warning">Includes ' + foreignRate + '% foreign investor surcharge</div>' : ''}
+                </div>`;
+        }
+        
+        function calcGrossYield() {
+            const rent = parseFloat(document.getElementById('yieldRent').value);
+            const price = parseFloat(document.getElementById('yieldPrice').value);
+            const targetYield = parseFloat(document.getElementById('yieldTarget').value);
+            
+            const count = [rent, price, targetYield].filter(v => !isNaN(v) && v > 0).length;
+            if (count < 2) {
+                document.getElementById('yieldResult').innerHTML = '';
+                return;
+            }
+            
+            let resultHTML = '<div class="result"><h3>Gross Yield Calculator</h3>';
+            const yearly = rent ? rent * 52 : null;
+            
+            // Case 1: Know rent + price → Calculate yield %
+            if (rent && price && !targetYield) {
+                const grossYield = (yearly / price) * 100;
+                resultHTML += `
+                    <p>Weekly Rent: <strong>$${rent.toLocaleString()}</strong></p>
+                    <p>Yearly Income: <strong>$${yearly.toLocaleString()}</strong></p>
+                    <p>Property Price: <strong>$${parseInt(price).toLocaleString()}</strong></p>
+                    <p class="highlight" style="padding:12px; margin-top:10px;">Gross Yield: <strong>${grossYield.toFixed(2)}%</strong></p>
+                `;
+            }
+            // Case 2: Know rent + yield → Calculate price
+            else if (rent && targetYield && !price) {
+                const estimatedPrice = yearly / (targetYield / 100);
+                resultHTML += `
+                    <p>Weekly Rent: <strong>$${rent.toLocaleString()}</strong></p>
+                    <p>Yearly Income: <strong>$${yearly.toLocaleString()}</strong></p>
+                    <p>Target Yield: <strong>${targetYield}%</strong></p>
+                    <p class="highlight" style="padding:12px; margin-top:10px;">Estimated Property Price: <strong>$${Math.round(estimatedPrice).toLocaleString()}</strong></p>
+                `;
+            }
+            // Case 3: Know price + yield → Calculate rent
+            else if (price && targetYield && !rent) {
+                const weeklyRent = (price * (targetYield / 100)) / 52;
+                resultHTML += `
+                    <p>Property Price: <strong>$${parseInt(price).toLocaleString()}</strong></p>
+                    <p>Target Yield: <strong>${targetYield}%</strong></p>
+                    <p class="highlight" style="padding:12px; margin-top:10px;">Required Weekly Rent: <strong>$${weeklyRent.toFixed(2)}</strong></p>
+                    <p>Yearly Income: <strong>$${(weeklyRent * 52).toLocaleString()}</strong></p>
+                `;
+            }
+            // Case 4: Know all 3 → Show all
+            else if (rent && price && targetYield) {
+                const grossYield = (yearly / price) * 100;
+                const priceNeeded = yearly / (targetYield / 100);
+                const rentNeeded = (price * (targetYield / 100)) / 52;
+                resultHTML += `
+                    <p>Weekly Rent: <strong>$${rent.toLocaleString()}</strong></p>
+                    <p>Property Price: <strong>$${parseInt(price).toLocaleString()}</strong></p>
+                    <p>Target Yield: <strong>${targetYield}%</strong></p>
+                    <p>Yearly Income: <strong>$${yearly.toLocaleString()}</strong></p>
+                    <p class="highlight" style="padding:12px; margin-top:10px;">Actual Yield: <strong>${grossYield.toFixed(2)}%</strong></p>
+                    <p>Price needed for ${targetYield}% yield: <strong>$${Math.round(priceNeeded).toLocaleString()}</strong></p>
+                    <p>Rent needed for ${targetYield}% yield: <strong>$${rentNeeded.toFixed(2)}/week</strong></p>
+                `;
+            }
+            
+            resultHTML += '</div>';
+            document.getElementById('yieldResult').innerHTML = resultHTML;
+        }
+        
+        function clearGrossYield() {
+            document.getElementById('yieldRent').value = '';
+            document.getElementById('yieldPrice').value = '';
+            document.getElementById('yieldTarget').value = '';
+            document.getElementById('yieldResult').innerHTML = '';
+        }
+        
+        function calcNetYield() {
+            const price = parseFloat(document.getElementById('netPrice').value);
+            const rent = parseFloat(document.getElementById('netRent').value);
+            const bankCost = parseFloat(document.getElementById('netBankCost').value) || 0;
+            const councilRates = parseFloat(document.getElementById('netCouncilRates').value) || 0;
+            const utilityCost = parseFloat(document.getElementById('netUtilityCost').value) || 0;
+            const bodyCorporate = parseFloat(document.getElementById('netBodyCorporate').value) || 0;
+            const insurance = parseFloat(document.getElementById('netInsurance').value) || 0;
+            const agentFee = parseFloat(document.getElementById('netAgentFee').value) || 0;
+            if (!price || !rent) return alert('Please enter property value and weekly rent');
+            
+            const yearlyIncome = rent * 52;
+            const totalCosts = bankCost + councilRates + utilityCost + bodyCorporate + insurance + agentFee;
+            const netIncome = yearlyIncome - totalCosts;
+            const yieldPct = (netIncome / price) * 100;
+            
+            document.getElementById('netYieldResult').innerHTML = `
+                <div class="result">
+                    <h3>Net Yield: ${yieldPct.toFixed(2)}%</h3>
+                    <p>Property Value: $${price.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+                    <p>Rental Income: $${yearlyIncome.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})} per year</p>
+                    <p>Total Annual Costs: $${totalCosts.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+                    <p>Net Annual Income: $${netIncome.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+                    <table>
+                        <tr><th>Cost Item</th><th>Amount</th></tr>
+                        <tr><td>Bank Loan / Interest</td><td>$${bankCost.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td></tr>
+                        <tr><td>Council Rates</td><td>$${councilRates.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td></tr>
+                        <tr><td>Utility</td><td>$${utilityCost.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td></tr>
+                        <tr><td>Body Corporate</td><td>$${bodyCorporate.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td></tr>
+                        <tr><td>Insurance</td><td>$${insurance.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td></tr>
+                        <tr><td>Agent Management Fee</td><td>$${agentFee.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td></tr>
+                    </table>
+                </div>`;
+        }
+        
+        function compareProperties() {
+            const p1 = { name: document.getElementById('comp1Name').value, price: parseFloat(document.getElementById('comp1Price').value), rent: parseFloat(document.getElementById('comp1Rent').value) };
+            const p2 = { name: document.getElementById('comp2Name').value, price: parseFloat(document.getElementById('comp2Price').value), rent: parseFloat(document.getElementById('comp2Rent').value) };
+            
+            if (!p1.price || !p2.price) return alert('Please enter property prices');
+            
+            const y1 = (p1.rent * 52 / p1.price) * 100;
+            const y2 = (p2.rent * 52 / p2.price) * 100;
+            
+            document.getElementById('compareResult').innerHTML = `
+                <div class="result">
+                    <h3>Property Comparison</h3>
+                    <table>
+                        <tr><th>Property</th><th>Price</th><th>Weekly Rent</th><th>Gross Yield</th></tr>
+                        <tr><td>${p1.name || 'Property 1'}</td><td>$${p1.price.toLocaleString()}</td><td>$${p1.rent || 0}</td><td>${(p1.rent ? y1 : 0).toFixed(2)}%</td></tr>
+                        <tr><td>${p2.name || 'Property 2'}</td><td>$${p2.price.toLocaleString()}</td><td>$${p2.rent || 0}</td><td>${(p2.rent ? y2 : 0).toFixed(2)}%</td></tr>
+                    </table>
+                    <p style="margin-top:10px;">Best yield: ${y1 > y2 ? p1.name || 'Property 1' : p2.name || 'Property 2'}</p>
+                </div>`;
+        }
+        
+        // Rental Schedule using CAV formula (365 days)
+        function calcRentSchedule() {
+            const period = document.getElementById('rentPeriod').value;
+            const amount = parseFloat(document.getElementById('rentAmount').value);
+            if (!amount) return alert('Please enter amount');
+            
+            let weekly;
+            if (period === 'weekly') weekly = amount;
+            else if (period === 'fortnightly') weekly = amount / 2;
+            else if (period === 'monthly') weekly = amount * 12 / 365 * 7;
+            else if (period === 'yearly') weekly = amount / 365 * 7;
+            
+            const daily = weekly / 7;
+            const yearly = daily * 365;
+            const monthly = yearly / 12;
+            const fortnightly = weekly * 2;
+            
+            document.getElementById('rentResult').innerHTML = `
+                <div class="result">
+                    <h3>Rental Schedule (CAV Formula)</h3>
+                    <table>
+                        <tr><th>Period</th><th>Amount</th></tr>
+                        <tr><td>Daily</td><td>$${daily.toFixed(2)}</td></tr>
+                        <tr><td>Weekly</td><td>$${weekly.toFixed(2)}</td></tr>
+                        <tr><td>Fortnightly</td><td>$${fortnightly.toFixed(2)}</td></tr>
+                        <tr class="highlight"><td>Monthly</td><td>$${monthly.toFixed(2)}</td></tr>
+                        <tr><td>Yearly</td><td>$${yearly.toFixed(2)}</td></tr>
+                    </table>
+                    <p style="margin-top:10px; font-size:12px; color:#666;">* Monthly = Weekly ÷ 7 × 365 ÷ 12 (CAV formula)</p>
+                </div>`;
+        }
+        
+        function calcRentIncrease() {
+            const current = parseFloat(document.getElementById('currentRent').value);
+            const cpi = parseFloat(document.getElementById('cpiRate').value);
+            if (!current || Number.isNaN(cpi) || cpi < 0) return alert('Please enter current rent and CPI rate');
+            
+            const increaseAmount = current * (cpi / 100);
+            const newRent = current + increaseAmount;
+
+            document.getElementById('increaseResult').innerHTML = `
+                <div class="success">
+                    <h3>New Weekly Rent: $${newRent.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</h3>
+                    <p>Current Rent: $${current.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+                    <p>CPI Increase: ${cpi.toFixed(1)}%</p>
+                    <p>Rent Increase Amount: $${increaseAmount.toLocaleString('en-AU', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</p>
+                </div>`;
+        }
+        
+        // ===== CLIENT MANAGEMENT FUNCTIONS =====
+        
+        function showAddClient(type) {
+            const formId = type === 'buyers' ? 'addBuyerForm' : 'addRenterForm';
+            const form = document.getElementById(formId);
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        async function saveClient(type) {
+            const prefix = type === 'buyers' ? 'buyer' : 'renter';
+            const client = {
+                full_name: document.getElementById(prefix + 'Name').value,
+                phone: document.getElementById(prefix + 'Phone').value,
+                email: document.getElementById(prefix + 'Email').value,
+                address: document.getElementById(prefix + 'Address').value,
+                property_interest: document.getElementById(prefix + 'Property').value,
+                budget: document.getElementById(prefix + 'Budget').value,
+                notes: document.getElementById(prefix + 'Notes').value
+            };
+            
+            if (!client.full_name || !client.phone) return alert('Name and phone are required');
+            
+            // Try to save to server first, then local
+            try {
+                const response = await fetch(API_URL + '/api/clients', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'add', type: type, client: client})
+                });
+                if (response.ok) {
+                    const result = await response.json();
+                    client.id = result.client.id;
+                    client.added_date = result.client.added_date;
+                }
+            } catch (e) {
+                // Fallback to local storage
+                client.id = Date.now();
+                client.added_date = new Date().toISOString().split('T')[0];
+                clients[type].push(client);
+                localStorage.setItem('pomina_clients', JSON.stringify(clients));
+            }
+            
+            // Clear form
+            document.getElementById(prefix + 'Name').value = '';
+            document.getElementById(prefix + 'Phone').value = '';
+            document.getElementById(prefix + 'Email').value = '';
+            document.getElementById(prefix + 'Address').value = '';
+            document.getElementById(prefix + 'Property').value = '';
+            document.getElementById(prefix + 'Budget').value = '';
+            document.getElementById(prefix + 'Notes').value = '';
+            
+            document.getElementById(prefix === 'buyer' ? 'addBuyerForm' : 'addRenterForm').style.display = 'none';
+            listAllClients(type);
+            alert('Client saved!');
+        }
+        
+        function maskPhone(phone) {
+            if (!phone) return 'N/A';
+            const cleaned = String(phone);
+            if (cleaned.length <= 4) return cleaned;
+            return cleaned.slice(0, -4).replace(/./g, '*') + cleaned.slice(-4);
+        }
+
+        function maskEmail(email) {
+            if (!email) return '';
+            const parts = email.split('@');
+            if (parts.length !== 2) return email;
+            const name = parts[0];
+            const domain = parts[1];
+            const visible = name.slice(0, 2);
+            return visible + '*'.repeat(Math.max(name.length - 2, 1)) + '@' + domain;
+        }
+
+        function renderClientCard(c, type) {
+            return `
+                <div class="client-detail">
+                    <div class="client-summary">
+                        <p><strong>${c.full_name}</strong></p>
+                        <div class="client-actions">
+                            <button class="view-btn action-btn" onclick="requestAdminAccess('view', ${c.id}, '${type}')">View</button>
+                            <button class="copy-btn action-btn" onclick="copyPhone('${String(c.phone || '').replace(/'/g, "\\'")}')">Copy Phone</button>
+                            <button class="edit-btn action-btn" onclick="requestAdminAccess('edit', ${c.id}, '${type}')">Edit</button>
+                            <button class="delete-btn action-btn" onclick="deleteClient(${c.id}, '${type}')">Delete</button>
+                        </div>
+                    </div>
+                    <div id="client-details-${type}-${c.id}" class="client-extra">
+                        <p><strong>ID:</strong> ${c.id}</p>
+                        <p><strong>Phone:</strong> ${maskPhone(c.phone)}</p>
+                        <p><strong>Email:</strong> ${c.email ? maskEmail(c.email) : 'N/A'}</p>
+                        <p><strong>Address:</strong> Hidden for privacy</p>
+                        <p><strong>Property:</strong> ${c.property_interest || 'N/A'}</p>
+                        <p><strong>Budget:</strong> ${c.budget ? '$' + c.budget : 'N/A'}</p>
+                        <p><strong>Added:</strong> ${c.added_date || 'N/A'} | <strong>Last Contact:</strong> ${c.last_contact || 'N/A'}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderClientList(list, type) {
+            return list.map(c => renderClientCard(c, type)).join('');
+        }
+
+        function requestAdminAccess(action, id, type) {
+            const password = prompt('Enter admin password:');
+            if (password !== ADMIN_PASSWORD) {
+                alert('Incorrect admin password');
+                return;
+            }
+
+            if (action === 'view') {
+                toggleClientDetails(id, type);
+                return;
+            }
+
+            if (action === 'edit') {
+                editClient(id, type, true);
+            }
+        }
+
+        function toggleClientDetails(id, type) {
+            const details = document.getElementById(`client-details-${type}-${id}`);
+            if (!details) return;
+            details.style.display = details.style.display === 'block' ? 'none' : 'block';
+        }
+
+        async function copyPhone(phone) {
+            if (!phone) return alert('No phone number available');
+            try {
+                await navigator.clipboard.writeText(phone);
+                alert('Phone copied');
+            } catch (e) {
+                alert('Unable to copy phone number automatically');
+            }
+        }
+
+        function exportClients() {
+            const payload = {
+                exported_at: new Date().toISOString(),
+                clients: clients
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'pomina_clients_export.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function triggerImportClients() {
+            document.getElementById('importClientsFile').click();
+        }
+
+        async function importClients(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                const importedClients = parsed.clients || parsed;
+
+                if (!importedClients.buyers || !importedClients.renters) {
+                    alert('Invalid client data file');
+                    event.target.value = '';
+                    return;
+                }
+
+                clients = {
+                    buyers: Array.isArray(importedClients.buyers) ? importedClients.buyers : [],
+                    renters: Array.isArray(importedClients.renters) ? importedClients.renters : []
+                };
+
+                localStorage.setItem('pomina_clients', JSON.stringify(clients));
+                listAllClients(currentClientTab);
+                alert('Client data imported successfully');
+            } catch (e) {
+                alert('Unable to import client data');
+            }
+
+            event.target.value = '';
+        }
+
+        async function listAllClients(type) {
+            await loadClientsFromServer();
+            const list = clients[type];
+            const container = document.getElementById(type + 'List');
+            
+            if (list.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#666;">No ' + type + ' yet. Add one above!</p>';
+                return;
+            }
+            
+            container.innerHTML = renderClientList(list, type);
+        }
+        
+        async function searchClients(type) {
+            await loadClientsFromServer();
+            const term = (type === 'buyers' ? document.getElementById('buyerSearch').value : document.getElementById('renterSearch').value).toLowerCase();
+            const list = clients[type].filter(c => 
+                c.full_name.toLowerCase().includes(term) || 
+                c.phone.toLowerCase().includes(term)
+            );
+            const container = document.getElementById(type + 'List');
+            
+            if (list.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#666;">No results found</p>';
+                return;
+            }
+            
+            container.innerHTML = renderClientList(list, type);
+        }
+        
+        async function editClient(id, type, isAdminVerified = false) {
+            if (!isAdminVerified) {
+                requestAdminAccess('edit', id, type);
+                return;
+            }
+
+            const client = clients[type].find(c => c.id === id);
+            if (!client) return;
+            
+            const newName = prompt('Name:', client.full_name);
+            const newPhone = prompt('Phone:', client.phone);
+            const newEmail = prompt('Email:', client.email || '');
+            const newAddress = prompt('Address:', client.address || '');
+            const newProperty = prompt('Property:', client.property_interest || '');
+            const newBudget = prompt('Budget:', client.budget || '');
+            
+            if (newName && newPhone) {
+                const updatedClient = {
+                    ...client,
+                    full_name: newName,
+                    phone: newPhone,
+                    email: newEmail,
+                    address: newAddress,
+                    property_interest: newProperty,
+                    budget: newBudget
+                };
+                
+                // Try server first, fallback to local
+                try {
+                    await fetch(API_URL + '/api/clients', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({action: 'update', type: type, client: updatedClient})
+                    });
+                } catch (e) {
+                    // Local fallback
+                    for (let i = 0; i < clients[type].length; i++) {
+                        if (clients[type][i].id === id) {
+                            updatedClient.last_contact = new Date().toISOString().split('T')[0];
+                            clients[type][i] = updatedClient;
+                            break;
+                        }
+                    }
+                    localStorage.setItem('pomina_clients', JSON.stringify(clients));
+                }
+                
+                listAllClients(type);
+                alert('Client updated!');
+            }
+        }
+        
+        async function deleteClient(id, type) {
+            if (!confirm('Are you sure you want to delete this client?')) return;
+            
+            // Try server first, fallback to local
+            try {
+                await fetch(API_URL + '/api/clients', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'delete', type: type, id: id})
+                });
+            } catch (e) {
+                // Local fallback
+                clients[type] = clients[type].filter(c => c.id !== id);
+                localStorage.setItem('pomina_clients', JSON.stringify(clients));
+            }
+            
+            listAllClients(type);
+        }
+        
+        // Load clients on page load
+        loadClientsFromServer().then(() => listAllClients('buyers'));
+        loadPropertiesFromServer().then(() => listAllProperties());
+        loadStaffFromServer().then(() => listAllStaff());
+        
+        // ===== STAFF MANAGEMENT FUNCTIONS =====
+        let staff = [];
+
+        async function loadStaffFromServer() {
+            try {
+                const response = await fetch(API_URL + '/api/staff');
+                if (response.ok) {
+                    staff = await response.json();
+                }
+            } catch (e) {
+                const stored = localStorage.getItem('pomina_staff');
+                if (stored) {
+                    staff = JSON.parse(stored);
+                }
+            }
+        }
+
+        function showAddStaff() {
+            const form = document.getElementById('addStaffForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function quickPay(name) {
+            showAddStaff();
+            document.getElementById('staffName').value = name;
+            document.getElementById('staffType').value = 'Payment';
+            document.getElementById('staffAddress').value = '';
+            document.getElementById('staffAmount').focus();
+        }
+
+        async function saveStaff() {
+            const type = document.getElementById('staffType').value;
+            const amount = parseFloat(document.getElementById('staffAmount').value) || 0;
+            const name = document.getElementById('staffName').value;
+            const address = document.getElementById('staffAddress').value;
+
+            if (!name) return alert('Staff name is required');
+            if (type !== 'Payment' && !address) return alert('Property address is required for referrals');
+            if (amount <= 0) return alert('Amount must be greater than 0');
+
+            const entry = {
+                name: name,
+                address: address,
+                type: type,
+                amount: amount,
+                date: document.getElementById('staffDate').value,
+                comment: document.getElementById('staffComment').value
+            };
+
+            try {
+                const response = await fetch(API_URL + '/api/staff', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'add', staff: entry})
+                });
+                if (response.ok) {
+                    const result = await response.json();
+                    entry.id = result.staff.id;
+                    entry.added_date = result.staff.added_date;
+                }
+            } catch (e) {
+                entry.id = Date.now();
+                entry.added_date = new Date().toISOString().split('T')[0];
+                staff.push(entry);
+                localStorage.setItem('pomina_staff', JSON.stringify(staff));
+            }
+
+            document.getElementById('staffName').value = '';
+            document.getElementById('staffAddress').value = '';
+            document.getElementById('staffAmount').value = '';
+            document.getElementById('staffDate').value = '';
+            document.getElementById('staffComment').value = '';
+            
+            document.getElementById('addStaffForm').style.display = 'none';
+            listAllStaff();
+            alert('Staff entry saved!');
+        }
+
+        function renderStaffCard(s) {
+            const isPayment = s.type === 'Payment';
+            const typeClass = isPayment ? 'delete-btn' : (s.type === 'Sale' ? 'success' : 'view-btn');
+            const amountPrefix = isPayment ? '-' : '+';
+            
+            return `
+                <div class="client-detail">
+                    <div class="client-summary">
+                        <p><strong style="color:#122947;">${s.name}</strong> <span class="${typeClass}" style="font-size:11px; padding:2px 6px; border-radius:4px; color:white; margin-left:8px;">${s.type}</span></p>
+                        <div class="client-actions">
+                            <span style="font-weight:bold; color:#122947; margin-right:10px;">${amountPrefix}$${s.amount?.toLocaleString() || '0'}</span>
+                            <button class="view-btn action-btn" onclick="toggleStaffDetails(${s.id})">View</button>
+                            <button class="success action-btn" onclick="quickPay('${String(s.name).replace(/'/g, "\\'")}')">Pay</button>
+                            <button class="copy-btn action-btn" onclick="copyText('${String(s.address || '').replace(/'/g, "\\'")}')">Copy Address</button>
+                            <button class="edit-btn action-btn" onclick="editStaff(${s.id})">Edit</button>
+                            <button class="delete-btn action-btn" onclick="deleteStaff(${s.id})">Delete</button>
+                        </div>
+                    </div>
+                    <div id="staff-details-${s.id}" class="client-extra">
+                        <p><strong>Property:</strong> ${s.address || 'N/A'}</p>
+                        <p><strong>Amount:</strong> $${s.amount?.toLocaleString() || '0'}</p>
+                        <p><strong>Due Date:</strong> ${s.date || 'N/A'}</p>
+                        <p><strong>Comment:</strong> ${s.comment || 'N/A'}</p>
+                        <p><strong>Added:</strong> ${s.added_date || 'N/A'}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function listAllStaff() {
+            await loadStaffFromServer();
+            
+            // Update Summary Dashboard
+            const summaryDiv = document.getElementById('summaryList');
+            const balances = {};
+            staff.forEach(s => {
+                if (!balances[s.name]) balances[s.name] = { earned: 0, paid: 0 };
+                if (s.type === 'Payment') {
+                    balances[s.name].paid += (parseFloat(s.amount) || 0);
+                } else {
+                    balances[s.name].earned += (parseFloat(s.amount) || 0);
+                }
+            });
+
+            summaryDiv.innerHTML = Object.keys(balances).map(name => {
+                const b = balances[name];
+                const rem = b.earned - b.paid;
+                const balanceColor = rem > 0 ? '#155b39' : (rem < 0 ? '#8f2f2a' : '#666');
+                
+                return `
+                    <div style="background: white; padding: 12px 16px; border-radius: 16px; border: 1px solid #e3d6ad; box-shadow: 0 4px 12px rgba(0,0,0,0.03); display: flex; flex-direction: column; gap: 6px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <strong style="color: #122947; font-size: 15px;">${name}</strong>
+                            <span style="font-size: 12px; color: #8a6a20; font-weight: bold; text-transform: uppercase;">Balance</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; color: #5a4632;">
+                            <span>Earned: <strong>$${b.earned.toLocaleString()}</strong></span>
+                            <span>Paid: <strong>$${b.paid.toLocaleString()}</strong></span>
+                        </div>
+                        <div style="margin-top: 4px; padding-top: 6px; border-top: 1px solid #f0e7cf; text-align: right; font-size: 16px; font-weight: 800; color: ${balanceColor};">
+                            Remaining: $${rem.toLocaleString()}
+                        </div>
+                    </div>
+                `;
+            }).join('') || '<p style="grid-column: 1/-1; text-align:center; font-size:13px; color:#666;">No balance data available.</p>';
+
+            const container = document.getElementById('staffList');
+            if (staff.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#666;">No staff entries yet.</p>';
+                return;
+            }
+            container.innerHTML = staff.map(s => renderStaffCard(s)).join('');
+        }
+
+        function clearStaffSearch() {
+            document.getElementById('staffSearch').value = '';
+            listAllStaff();
+        }
+
+        async function editStaff(id) {
+            const s = staff.find(x => x.id === id);
+            if (!s) return;
+            const newName = prompt('Staff Name:', s.name);
+            const newAddress = prompt('Property Address:', s.address);
+            const newType = prompt('Type (Sale/Rent/Payment):', s.type);
+            const newAmount = prompt('Amount ($):', s.amount);
+            const newDate = prompt('Due Date:', s.date);
+            const newComment = prompt('Comment:', s.comment);
+
+            if (newName) {
+                const updated = { ...s, name: newName, address: newAddress, type: newType, amount: parseFloat(newAmount), date: newDate, comment: newComment };
+                try {
+                    await fetch(API_URL + '/api/staff', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({action: 'update', staff: updated})
+                    });
+                } catch (e) {
+                    for (let i = 0; i < staff.length; i++) {
+                        if (staff[i].id === id) {
+                            staff[i] = updated;
+                            break;
+                        }
+                    }
+                    localStorage.setItem('pomina_staff', JSON.stringify(staff));
+                }
+                listAllStaff();
+                alert('Staff entry updated!');
+            }
+        }
+
+        async function deleteStaff(id) {
+            if (!confirm('Delete this staff entry?')) return;
+            try {
+                await fetch(API_URL + '/api/staff', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'delete', id: id})
+                });
+            } catch (e) {
+                staff = staff.filter(s => s.id !== id);
+                localStorage.setItem('pomina_staff', JSON.stringify(staff));
+            }
+            listAllStaff();
+        }
+
+        function exportStaff() {
+            const payload = { exported_at: new Date().toISOString(), staff: staff };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url; link.download = 'pomina_staff_export.json';
+            document.body.appendChild(link); link.click();
+            document.body.removeChild(link); URL.revokeObjectURL(url);
+        }
+
+        function triggerImportStaff() {
+            document.getElementById('importStaffFile').click();
+        }
+
+        async function importStaff(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                const imported = parsed.staff || parsed;
+                if (!Array.isArray(imported)) { alert('Invalid file'); event.target.value = ''; return; }
+                staff = imported;
+                localStorage.setItem('pomina_staff', JSON.stringify(staff));
+                listAllStaff();
+                alert('Staff data imported');
+            } catch (e) { alert('Import failed'); }
+            event.target.value = '';
+        }
+        
+        let properties = [];
+        
+        async function loadPropertiesFromServer() {
+            try {
+                const response = await fetch(API_URL + '/api/properties');
+                if (response.ok) {
+                    properties = await response.json();
+                }
+            } catch (e) {
+                const stored = localStorage.getItem('pomina_properties');
+                if (stored) {
+                    properties = JSON.parse(stored);
+                }
+            }
+        }
+        
+        function showAddProperty() {
+            const form = document.getElementById('addPropertyForm');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        async function saveProperty() {
+            const property = {
+                address: document.getElementById('propAddress').value,
+                price: document.getElementById('propPrice').value,
+                rent: document.getElementById('propRent').value,
+                type: document.getElementById('propType').value,
+                bedrooms: document.getElementById('propBedrooms').value,
+                bathrooms: document.getElementById('propBathrooms').value,
+                garage: document.getElementById('propGarage').value,
+                land_size: document.getElementById('propLand').value,
+                status: document.getElementById('propStatus').value,
+                listed_date: document.getElementById('propListed').value,
+                notes: document.getElementById('propNotes').value
+            };
+            
+            if (!property.address) return alert('Address is required');
+            
+            try {
+                const response = await fetch(API_URL + '/api/properties', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'add', property: property})
+                });
+                if (response.ok) {
+                    const result = await response.json();
+                    property.id = result.property.id;
+                    property.added_date = result.property.added_date;
+                }
+            } catch (e) {
+                property.id = Date.now();
+                property.added_date = new Date().toISOString().split('T')[0];
+                properties.push(property);
+                localStorage.setItem('pomina_properties', JSON.stringify(properties));
+            }
+            
+            // Clear form
+            document.getElementById('propAddress').value = '';
+            document.getElementById('propPrice').value = '';
+            document.getElementById('propRent').value = '';
+            document.getElementById('propType').value = 'house';
+            document.getElementById('propBedrooms').value = '';
+            document.getElementById('propBathrooms').value = '';
+            document.getElementById('propGarage').value = '';
+            document.getElementById('propLand').value = '';
+            document.getElementById('propStatus').value = 'available';
+            document.getElementById('propListed').value = '';
+            document.getElementById('propNotes').value = '';
+            
+            document.getElementById('addPropertyForm').style.display = 'none';
+            listAllProperties();
+            alert('Property saved!');
+        }
+        
+        function getStatusClass(status) {
+            const classes = {
+                'available': 'success',
+                'under-offer': 'warning',
+                'sold': 'delete-btn',
+                'rented': 'view-btn',
+                'off-market': 'edit-btn'
+            };
+            return classes[status] || '';
+        }
+        
+        function renderPropertyCard(p) {
+            const statusClass = getStatusClass(p.status);
+            return `
+                <div class="client-detail">
+                    <div class="client-summary">
+                        <p><strong>${p.address}</strong></p>
+                        <div class="client-actions">
+                            <button class="view-btn action-btn" onclick="togglePropertyDetails(${p.id})">View</button>
+                            <button class="copy-btn action-btn" onclick="copyText('${String(p.address || '').replace(/'/g, "\\'")}')">Copy</button>
+                            <button class="edit-btn action-btn" onclick="editProperty(${p.id})">Edit</button>
+                            <button class="delete-btn action-btn" onclick="deleteProperty(${p.id})">Delete</button>
+                        </div>
+                    </div>
+                    <div id="property-details-${p.id}" class="client-extra">
+                        <p><strong>Price:</strong> ${p.price ? '$' + parseInt(p.price).toLocaleString() : 'N/A'}</p>
+                        <p><strong>Rent:</strong> ${p.rent ? '$' + p.rent + '/week' : 'N/A'}</p>
+                        <p><strong>Type:</strong> ${p.type || 'N/A'} | <strong>Status:</strong> <span class="${statusClass}">${p.status || 'N/A'}</span></p>
+                        <p><strong>Bed/Bath/Garage:</strong> ${p.bedrooms || 0} / ${p.bathrooms || 0} / ${p.garage || 0}</p>
+                        <p><strong>Land:</strong> ${p.land_size ? p.land_size + ' sqm' : 'N/A'}</p>
+                        <p><strong>Listed:</strong> ${p.listed_date || 'N/A'} | <strong>Added:</strong> ${p.added_date || 'N/A'}</p>
+                        <p><strong>Notes:</strong> ${p.notes || 'N/A'}</p>
+                        ${p.price && p.rent ? `<p><strong>Yield:</strong> ${((p.rent * 52 / p.price) * 100).toFixed(2)}%</p>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function togglePropertyDetails(id) {
+            const details = document.getElementById('property-details-' + id);
+            if (!details) return;
+            details.style.display = details.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        async function copyText(text) {
+            if (!text) return;
+            try {
+                await navigator.clipboard.writeText(text);
+                alert('Copied');
+            } catch (e) {
+                alert('Unable to copy');
+            }
+        }
+        
+        async function listAllProperties() {
+            await loadPropertiesFromServer();
+            const container = document.getElementById('propertiesList');
+            
+            if (properties.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#666;">No properties yet. Add one above!</p>';
+                return;
+            }
+            
+            container.innerHTML = properties.map(p => renderPropertyCard(p)).join('');
+        }
+        
+        async function searchProperties() {
+            await loadPropertiesFromServer();
+            const term = document.getElementById('propertySearch').value.toLowerCase();
+            const filtered = properties.filter(p => 
+                (p.address || '').toLowerCase().includes(term) || 
+                (p.status || '').toLowerCase().includes(term)
+            );
+            const container = document.getElementById('propertiesList');
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#666;">No results found</p>';
+                return;
+            }
+            
+            container.innerHTML = filtered.map(p => renderPropertyCard(p)).join('');
+        }
+        
+        async function editProperty(id) {
+            const property = properties.find(p => p.id === id);
+            if (!property) return;
+            
+            const newAddress = prompt('Address:', property.address);
+            const newPrice = prompt('Price:', property.price);
+            const newRent = prompt('Rent:', property.rent);
+            const newStatus = prompt('Status (available/under-offer/sold/rented/off-market):', property.status);
+            
+            if (newAddress) {
+                property.address = newAddress;
+                property.price = newPrice;
+                property.rent = newRent;
+                property.status = newStatus;
+                
+                try {
+                    await fetch(API_URL + '/api/properties', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({action: 'update', property: property})
+                    });
+                } catch (e) {
+                    for (let i = 0; i < properties.length; i++) {
+                        if (properties[i].id === id) {
+                            properties[i] = property;
+                            break;
+                        }
+                    }
+                    localStorage.setItem('pomina_properties', JSON.stringify(properties));
+                }
+                
+                listAllProperties();
+                alert('Property updated!');
+            }
+        }
+        
+        async function deleteProperty(id) {
+            if (!confirm('Are you sure you want to delete this property?')) return;
+            
+            try {
+                await fetch(API_URL + '/api/properties', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'delete', id: id})
+                });
+            } catch (e) {
+                properties = properties.filter(p => p.id !== id);
+                localStorage.setItem('pomina_properties', JSON.stringify(properties));
+            }
+            
+            listAllProperties();
+        }
+        
+        function exportProperties() {
+            const payload = {
+                exported_at: new Date().toISOString(),
+                properties: properties
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'pomina_properties_export.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+        
+        function triggerImportProperties() {
+            document.getElementById('importPropertiesFile').click();
+        }
+        
+        async function importProperties(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                const imported = parsed.properties || parsed;
+                
+                if (!Array.isArray(imported)) {
+                    alert('Invalid property data file');
+                    event.target.value = '';
+                    return;
+                }
+                
+                properties = imported;
+                localStorage.setItem('pomina_properties', JSON.stringify(properties));
+                listAllProperties();
+                alert('Property data imported successfully');
+            } catch (e) {
+                alert('Unable to import property data');
+            }
+            
+            event.target.value = '';
+        }
+        
+        // Initialize properties
+        loadPropertiesFromServer().then(() => listAllProperties());
+    </script>
+</body>
+</html>
